@@ -1,0 +1,11 @@
+1. (maybe, cause this may lose the tracking of the stepper positions) Convert Stepping code to standard stepper driver library
+2. Reconfigure 2 Fence Motors from leadscrew driven to rack and gear drive
+3. Include 2 more stepper motors which move the table saw extension wing and allow for supporting larger cuts and holding the fence for those larger cuts
+    * Extension wing will be leadscrew driven.
+    * Need to define a framework for when to move the fence alone vs, when to locate the fence on the extension wing first, then move the extension wing the relative distance to achieve the the desired cut width
+     i.e. All Cut width's upto point X, simply move the fence alone
+          All Cut width's beyond point x, the fence moves to point X then the wing is extended the remaining distance required (calculated)
+4. Adapt the touchscreen user interface to an i2c oled SH1106 with a rotary encoder that includes a push button on the encoder and a seperate back and confirm button
+    * rather than supporting both imperial and metric measurements. metric only would be preferred 
+5. Change board to arduino mega 2560 (1280)
+6. add homing routine to zero all axis's automatically (each stepper will have a dedicated optical endstop) and will also tram the fence and extension wing to ensure they are running parallel
